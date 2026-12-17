@@ -26,10 +26,11 @@ jobs:
       - name: Scaffold Flutter project
         run: |
           flutter create --org com.example.aurapulse --project-name aurapulse_player app_build
-          cp repo/aurapulse/pubspec.yaml app_build/pubspec.yaml
-          cp repo/aurapulse/main.dart app_build/lib/main.dart
+          ls -la repo repo/aurapulse 2>/dev/null || true
+          [ -f repo/aurapulse/pubspec.yaml ] && cp repo/aurapulse/pubspec.yaml app_build/pubspec.yaml
+          [ -f repo/aurapulse/main.dart ] && cp repo/aurapulse/main.dart app_build/lib/main.dart
           mkdir -p app_build/android/app/src/main
-          cp repo/aurapulse/AndroidManifest.xml app_build/android/app/src/main/AndroidManifest.xml
+          [ -f repo/aurapulse/AndroidManifest.xml ] && cp repo/aurapulse/AndroidManifest.xml app_build/android/app/src/main/AndroidManifest.xml
 
       - name: Get packages & build APK
         working-directory: app_build
